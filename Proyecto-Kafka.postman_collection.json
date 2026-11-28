@@ -1,0 +1,441 @@
+{
+  "info": {
+    "_postman_id": "e376047e-788a-49b7-b99e-f1313482b7ba",
+    "name": "Proyecto-Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18609993"
+  },
+  "item": [
+    {
+      "name": "Envio V1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"nowMillis\", Date.now());"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"eventId\": \"evt-001-{{$randomUUID}}\",\r\n    \"correlationId\": \"corr-20261121-000001\",\r\n    \"occurredAt\": 1795302000000,\r\n    \"rechargeId\": \"rch-002-{{$randomUUID}}\",\r\n    \"cardId\": \"CARD-987654321\",\r\n    \"customerId\": \"CUS-123456\",\r\n    \"customerMail\": \"mazher_2014@hotmail.com\",\r\n    \"amount\": 15,\r\n    \"currency\": \"PEN\",\r\n    \"payment\": \"YAPE\",\r\n    \"source\": \"recharge-service\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8085/api/recharges/v1",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "recharges",
+            "v1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Envio V2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n  {\r\n    \"eventId\": \"evt-002-{{$randomUUID}}\",\r\n    \"correlationId\": \"corr-002\",\r\n    \"occurredAt\": 1763800000000,\r\n    \"rechargeId\": \"rch-002-{{$randomUUID}}\",\r\n    \"cardId\": \"card-987654320\",\r\n    \"customerId\": \"CUS-456\",\r\n    \"customerMail\": \"mazher_2014@hotmail.com\",\r\n    \"amount\": 20,\r\n    \"currency\": \"PEN\",\r\n    \"payment\": \"YAPE\",\r\n    \"source\": \"recharge-service\",\r\n    \"paymentInfo\": {\r\n      \"provider\": \"YAPE\",\r\n      \"providerTransactionId\": \"yape-tx-789\",\r\n      \"confirmedAt\": 1763800005000\r\n    }\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8085/api/recharges/v2",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "recharges",
+            "v2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver subjects",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {{schemaBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/subjects",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "subjects"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registro de esquema V1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "  const avsc = {\r",
+              "  \"type\": \"record\",\r",
+              "  \"name\": \"RechargePaymentConfirmed\",\r",
+              "  \"namespace\": \"com.rafaelnontol.project.recharge_service\",\r",
+              "  \"doc\": \"Evento publicado cuando el pago de una recarga ha sido registrado.\",\r",
+              "  \"fields\": [\r",
+              "    {\r",
+              "      \"name\": \"eventId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador único del evento.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"correlationId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador para rastrear el flujo completo.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"occurredAt\",\r",
+              "      \"type\": {\r",
+              "        \"type\": \"long\",\r",
+              "        \"logicalType\": \"timestamp-millis\"\r",
+              "      },\r",
+              "      \"doc\": \"Fecha y hora de confirmación del pago.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"rechargeId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador único de la operación de recarga.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"cardId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador de la tarjeta de transporte.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"customerId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador del cliente.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"customerMail\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Correo del cliente.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"amount\",\r",
+              "      \"type\": \"long\",\r",
+              "      \"doc\": \"Importe en soles\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"currency\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"default\": \"PEN\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"payment\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador del medio de pago.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"source\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"default\": \"recharge-service\"\r",
+              "    }\r",
+              "  ]\r",
+              "};\r",
+              "\r",
+              "pm.variables.set(\"schemaBody\", JSON.stringify({ schema: JSON.stringify(avsc) }));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {{schemaBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/subjects/topic-recharges-value/versions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "subjects",
+            "topic-recharges-value",
+            "versions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registro de esquema V2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "  const avsc = {\r",
+              "  \"type\": \"record\",\r",
+              "  \"name\": \"RechargePaymentConfirmed\",\r",
+              "  \"namespace\": \"com.rafaelnontol.project.recharge_service\",\r",
+              "  \"doc\": \"Evento publicado cuando el pago de una recarga ha sido registrado.\",\r",
+              "  \"fields\": [\r",
+              "    {\r",
+              "      \"name\": \"eventId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador único del evento.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"correlationId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador para rastrear el flujo completo.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"occurredAt\",\r",
+              "      \"type\": {\r",
+              "        \"type\": \"long\",\r",
+              "        \"logicalType\": \"timestamp-millis\"\r",
+              "      },\r",
+              "      \"doc\": \"Fecha y hora de confirmación del pago.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"rechargeId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador único de la operación de recarga.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"cardId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador de la tarjeta de transporte.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"customerId\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador del cliente.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"customerMail\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Correo del cliente.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"amount\",\r",
+              "      \"type\": \"long\",\r",
+              "      \"doc\": \"Importe en soles\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"currency\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"default\": \"PEN\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"payment\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"doc\": \"Identificador del medio de pago (YAPE, PLIN, OTHER). Se mantiene por compatibilidad con V1.\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"source\",\r",
+              "      \"type\": \"string\",\r",
+              "      \"default\": \"recharge-service\"\r",
+              "    },\r",
+              "    {\r",
+              "      \"name\": \"paymentInfo\",\r",
+              "      \"type\": [\r",
+              "        \"null\",\r",
+              "        {\r",
+              "          \"type\": \"record\",\r",
+              "          \"name\": \"PaymentInfo\",\r",
+              "          \"fields\": [\r",
+              "            {\r",
+              "              \"name\": \"provider\",\r",
+              "              \"type\": {\r",
+              "                \"type\": \"enum\",\r",
+              "                \"name\": \"PaymentProvider\",\r",
+              "                \"symbols\": [\r",
+              "                  \"YAPE\",\r",
+              "                  \"PLIN\",\r",
+              "                  \"OTHER\"\r",
+              "                ]\r",
+              "              }\r",
+              "            },\r",
+              "            {\r",
+              "              \"name\": \"providerTransactionId\",\r",
+              "              \"type\": \"string\",\r",
+              "              \"doc\": \"Identificador de la transaccion en el proveedor.\"\r",
+              "            },\r",
+              "            {\r",
+              "              \"name\": \"confirmedAt\",\r",
+              "              \"type\": {\r",
+              "                \"type\": \"long\",\r",
+              "                \"logicalType\": \"timestamp-millis\"\r",
+              "              }\r",
+              "            }\r",
+              "          ]\r",
+              "        }\r",
+              "      ],\r",
+              "      \"default\": null,\r",
+              "      \"doc\": \"Detalle del pago\"\r",
+              "    }\r",
+              "  ]\r",
+              "};\r",
+              "\r",
+              "pm.variables.set(\"schemaBody\", JSON.stringify({ schema: JSON.stringify(avsc) }));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {{schemaBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/subjects/topic-recharges-value/versions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "subjects",
+            "topic-recharges-value",
+            "versions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Case error",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    //\"eventId\": \"evt-001-{{$randomUUID}}\",\r\n    \"correlationId\": \"corr-20261121-000001\",\r\n    \"occurredAt\": 1795302000000,\r\n    \"rechargeId\": \"rch-002-{{$randomUUID}}\",\r\n    \"cardId\": \"CARD-987654321\",\r\n    \"customerId\": \"CUS-123456\",\r\n    \"customerMail\": \"mazher_2014@hotmail.com\",\r\n    \"amount\": -15,\r\n    \"currency\": \"PEN\",\r\n    \"payment\": \"YAPE\",\r\n    \"source\": \"recharge-service\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8085/api/recharges/v2",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "recharges",
+            "v2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Case error Pendiente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"eventId\": \"evt-001-{{$randomUUID}}\",\r\n    \"correlationId\": \"corr-20261121-000001\",\r\n    \"occurredAt\": 1795302000000,\r\n    \"rechargeId\": \"rch-002-{{$randomUUID}}\",\r\n    \"cardId\": \"CARD-987654321\",\r\n    \"customerId\": \"CUS-123456\",\r\n    \"customerMail\": \"mazher_2014@hotmail.com\",\r\n    \"amount\": 15,\r\n    \"currency\": \"PEN\",\r\n    \"payment\": \"YAPE\",\r\n    \"source\": \"recharge-service\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8085/api/recharges/v2",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "recharges",
+            "v2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
