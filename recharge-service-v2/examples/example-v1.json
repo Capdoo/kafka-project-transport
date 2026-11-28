@@ -1,0 +1,14 @@
+
+{
+  "eventId": "evt-20261121-000001",
+  "correlationId": "corr-20261121-000001",
+  "occurredAt": 1795302000000,
+  "rechargeId": "rch-20261121-000123",
+  "cardId": "CARD-987654321",
+  "customerId": "CUS-123456",
+  "customerMail": "mazher_2014@hotmail.com",
+  "amountMinor": 1500,
+  "currency": "PEN",
+  "payment": "YAPE",
+  "source": "recharge-service"
+}

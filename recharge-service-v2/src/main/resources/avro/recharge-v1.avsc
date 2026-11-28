@@ -1,0 +1,66 @@
+{
+  "type": "record",
+  "name": "RechargePaymentConfirmed",
+  "namespace": "com.rafaelnontol.project.recharge_service",
+  "doc": "Evento publicado cuando el pago de una recarga ha sido registrado.",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Identificador único del evento."
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Identificador para rastrear el flujo completo."
+    },
+    {
+      "name": "occurredAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Fecha y hora de confirmación del pago."
+    },
+    {
+      "name": "rechargeId",
+      "type": "string",
+      "doc": "Identificador único de la operación de recarga."
+    },
+    {
+      "name": "cardId",
+      "type": "string",
+      "doc": "Identificador de la tarjeta de transporte."
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Identificador del cliente."
+    },
+    {
+      "name": "customerMail",
+      "type": "string",
+      "doc": "Correo del cliente."
+    },
+    {
+      "name": "amount",
+      "type": "long",
+      "doc": "Importe en soles"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "PEN"
+    },
+    {
+      "name": "payment",
+      "type": "string",
+      "doc": "Identificador del medio de pago."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "default": "recharge-service"
+    }
+  ]
+}
